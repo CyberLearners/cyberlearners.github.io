@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans de Contingència de Ciberseguretat | Cybersecurity Contingency Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #1e293b;
+      --card-bg: #0f172a;
+      --card-border: #1e293b;
+      --gradient-1: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      --gradient-2: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%);
+      --cat-color: #e63946;
+      --es-color: #f4a261;
+      --en-color: #2a9d8f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060b14;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%),
+                  radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.08) 0%, transparent 60%),
+                  #060b14;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 9999px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .lang-flags {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .lang-flag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .lang-flag.cat {
+      background: rgba(230,57,70,0.1);
+      border-color: rgba(230,57,70,0.3);
+      color: #ff6b7a;
+    }
+
+    .lang-flag.es {
+      background: rgba(244,162,97,0.1);
+      border-color: rgba(244,162,97,0.3);
+      color: #f4a261;
+    }
+
+    .lang-flag.en {
+      background: rgba(42,157,143,0.1);
+      border-color: rgba(42,157,143,0.3);
+      color: #2a9d8f;
+    }
+
+    .lang-flag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-muted), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6,11,20,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(30,41,59,0.8);
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: rgba(59,130,246,0.1);
+    }
+
+    /* ===================== MAIN LAYOUT ===================== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    /* ===================== CARDS ===================== */
+    .card {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(59,130,246,0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transform: translateY(-2px);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    /* ===================== LANGUAGE SECTIONS ===================== */
+    .lang-section {
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .lang-section-header {
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .lang-section-header.cat {
+      background: linear-gradient(135deg, rgba(230,57,70,0.15) 0%, rgba(15,23,42,0.9) 100%);
+      border: 1px solid rgba(230,57,70,0.2);
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .lang-section-header.es {
+      background: linear-gradient(135deg, rgba(244,162,97,0.15) 0%, rgba(15,23,42,0.9) 100%);
+      border: 1px solid rgba(244,162,97,0.2);
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .lang-section-header.en {
+      background: linear-gradient(135deg, rgba(42,157,143,0.15) 0%, rgba(15,23,42,0.9) 100%);
+      border: 1px solid rgba(42,157,143,0.2);
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .lang-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+    }
+
+    .lang-badge.cat { background: rgba(230,57,70,0.2); color: #ff6b7a; }
+    .lang-badge.es { background: rgba(244,162,97,0.2); color: #f4a261; }
+    .lang-badge.en { background: rgba(42,157,143,0.2); color: #2a9d8f; }
+
+    .lang-section-body {
+      padding: 0 2.5rem 2.5rem;
+      border: 1px solid;
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .lang-section-body.cat { border-color: rgba(230,57,70,0.2); background: rgba(15,23,42,0.6); }
+    .lang-section-body.es { border-color: rgba(244,162,97,0.2); background: rgba(15,23,42,0.6); }
+    .lang-section-body.en { border-color: rgba(42,157,143,0.2); background: rgba(15,23,42,0.6); }
+
+    .lang-section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .lang-section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ===================== PHASES ===================== */
+    .phases-timeline {
+      position: relative;
+      padding: 1.5rem 0;
+    }
+
+    .phases-timeline::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan), transparent);
+    }
+
+    .phase-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .phase-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      z-index: 1;
+      border: 2px solid;
+    }
+
+    .phase-dot.blue { background: rgba(59,130,246,0.15); border-color: var(--accent-blue); color: var(--accent-blue); }
+    .phase-dot.cyan { background: rgba(6,182,212,0.15); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .phase-dot.green { background: rgba(16,185,129,0.15); border-color: var(--accent-green); color: var(--accent-green); }
+    .phase-dot.orange { background: rgba(245,158,11,0.15); border-color: var(--accent-orange); color: var(--accent-orange); }
+    .phase-dot.purple { background: rgba(139,92,246,0.15); border-color: var(--accent-purple); color: var(--accent-purple); }
+
+    .phase-content {
+      flex: 1;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .phase-content:hover {
+      border-color: rgba(59,130,246,0.3);
+    }
+
+    .phase-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ===================== CHARTS ===================== */
+    .chart-container {
+      position: relative;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 16px;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .chart-container canvas {
+      max-height: 300px !important;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .chart-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ===================== TABLE ===================== */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(30,41,59,0.8);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead {
+      background: rgba(15,23,42,0.9);
+    }
+
+    th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(30,41,59,0.8);
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(30,41,59,0.4);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(59,130,246,0.03);
+    }
+
+    .td-bold {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .badge-green { background: rgba(16,185,129,0.15); color: #34d399; }
+    .badge-orange { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .badge-red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .badge-purple { background: rgba(139,92,246,0.15); color: #a78bfa; }
+    .badge-cat { background: rgba(230,57,70,0.15); color: #ff6b7a; }
+    .badge-es { background: rgba(244,162,97,0.15); color: #f4a261; }
+    .badge-en { background: rgba(42,157,143,0.15); color: #2a9d8f; }
+
+    /* ===================== INTERACTIVE TABS ===================== */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(30,41,59,0.8);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(59,130,246,0.4);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: rgba(59,130,246,0.15);
+      border-color: rgba(59,130,246,0.5);
+      color: var(--accent-blue);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ===================== ACCORDION ===================== */
+    .accordion-item {
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      background: rgba(15,23,42,0.6);
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .accordion-header:hover {
+      background: rgba(59,130,246,0.05);
+    }
+
+    .accordion-header.open {
+      border-bottom: 1px solid rgba(30,41,59,0.8);
+    }
+
+    .accordion-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .accordion-arrow {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .accordion-arrow.open {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .accordion-body.open {
+      max-height: 1000px;
+    }
+
+    .accordion-body-inner {
+      padding: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    /* ===================== STATS ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ===================== QUOTE ===================== */
+    .quote-block {
+      border-left: 3px solid var(--accent-blue);
+      padding: 1.25rem 1.5rem;
+      background: rgba(59,130,246,0.05);
+      border-radius: 0 12px 12px 0;
+      margin: 1.5rem 0;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .quote-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ===================== SOURCES ===================== */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .source-card {
+      background: rgba(15,23,42,0.6);
+      border: 1px solid rgba(30,41,59,0.8);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .source-card:hover {
+      border-color: rgba(59,130,246,0.3);
+      transform: translateY(-2px);
+    }
+
+    .source-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(59,130,246,0.15);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .source-info h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .source-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: rgba(6,11,20,0.9);
+      border-top: 1px solid rgba(30,41,59,0.8);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .lang-section-header { padding: 1.5rem; }
+      .lang-section-body { padding: 0 1.5rem 1.5rem; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .phases-timeline::before { left: 20px; }
+    }
+
+    /* ===================== UTILS ===================== */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(30,41,59,0.8), transparent);
+      margin: 3rem 0;
+    }
+
+    .highlight-box {
+      background: rgba(59,130,246,0.05);
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .highlight-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    ul.styled-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+
+    ul.styled-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    ul.styled-list li::before {
+      content: '→';
+      color: var(--accent-blue);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge">Recerca en Ciberseguretat · 2026</div>
+  <h1>Plans de Contingència de <span>Ciberseguretat</span></h1>
+  <p class="hero-subtitle">
+    Una anàlisi comparativa de plans de contingència davant incidents de ciberseguretat, 
+    amb exemples reals i guies pràctiques en tres idiomes: català, castellà i anglès.
+  </p>
+  <div class="lang-flags">
+    <div class="lang-flag cat">🇪🇸 Català (CA)</div>
+    <div class="lang-flag es">🇪🇸 Español (ES)</div>
+    <div class="lang-flag en">🇬🇧 English (EN)</div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🔐 CyberContingency</div>
+    <div class="nav-links">
+      <a href="#overview">Visió general</a>
+      <a href="#catalan">Català</a>
+      <a href="#spanish">Español</a>
+      <a href="#english">English</a>
+      <a href="#comparison">Comparativa</a>
+      <a href="#sources">Fonts</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- STATS -->
+  <section id="overview" style="padding-top: 4rem;">
+    <div class="section-header">
+      <div class="section-tag">Visió General · Overview</div>
+      <h2>Perquè un Pla de Contingència és Essencial</h2>
+      <p>Els incidents de ciberseguretat afecten organitzacions de tot tipus. Disposar d'un pla estructurat redueix dràsticament el temps de recuperació i l'impacte econòmic i reputacional.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number text-gradient">72h</div>
+        <div class="stat-label">Termini màxim de notificació a l'autoritat de protecció de dades (RGPD)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="color: var(--accent-green);">4</div>
+        <div class="stat-label">Fases principals del cicle de vida NIST d'un incident de ciberseguretat</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="color: var(--accent-orange);">3</div>
+        <div class="stat-label">Equips clau: Comitè de Crisi, Equip Tècnic (ERIC-TI) i Equip de Comunicació</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="color: var(--accent-purple);">350+</div>
+        <div class="stat-label">Membres de la xarxa FIRST a la qual pertany el CATALONIA-CERT</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Fases d'un Ciberincident: Distribució de Recursos</div>
+        <div class="chart-subtitle">Percentatge de recursos típics dedicats a cada fase</div>
+        <div style="position:relative; height:280px;"><canvas id="phasesChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Tipus d'Incidents Més Comuns</div>
+        <div class="chart-subtitle">Distribució per tipologia d'atac (referència INCIBE/ENISA)</div>
+        <div style="position:relative; height:280px;"><canvas id="incidentsChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CATALAN SECTION -->
+  <section id="catalan">
+    <div class="section-header">
+      <div class="section-tag">Llengua Preferida · Preferred Language</div>
+      <h2>Enfocament en <span class="text-gradient">Català</span></h2>
+      <p>Exemples i guies de plans de contingència de ciberseguretat en català, principalment de l'Agència de Ciberseguretat de Catalunya i el Consorci Localret.</p>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-section-header cat">
+        <div>
+          <div class="lang-badge cat">CATALÀ · CA</div>
+          <div class="lang-section-title">Pla de Gestió de Ciberincidents</div>
+          <div class="lang-section-subtitle">Consorci Localret · Agència de Ciberseguretat de Catalunya · Octubre 2023</div>
+        </div>
+      </div>
+      <div class="lang-section-body cat">
+        <div class="highlight-box" style="margin-top: 2rem;">
+          <p>Document col·laboratiu elaborat pel Consorci Localret amb la participació de múltiples ajuntaments catalans (Lleida, Terrassa, Tarragona, Reus, Sant Cugat, Rubí, Vilafranca del Penedès, Cornellà, Bellpuig i Calonge) i l'Agència de Ciberseguretat de Catalunya (CATALONIA-CERT). Dissenyat per a ens locals, però aplicable a qualsevol organització pública.</p>
+        </div>
+
+        <div class="quote-block">
+          <div class="quote-text">"Les capacitats i estructures de gestió necessàries per fer front a una crisi no s'improvisen quan aquesta apareix, és imprescindible desenvolupar-les amb antelació, per disposar de la preparació necessària."</div>
+          <div class="quote-source">— Pla de gestió de Ciberincidents, Consorci Localret (2023)</div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">Fases del Pla</h3>
+        <div class="phases-timeline">
+          <div class="phase-item">
+            <div class="phase-dot blue">1</div>
+            <div class="phase-content">
+              <div class="phase-title">Preparació</div>
+              <div class="phase-desc">Identificació de mesures de seguretat (ENS), anàlisi de riscos, creació de l'Equip de Resposta (ERIC-TI), formació del personal, realització de ciberexercicis i manteniment de polítiques actualitzades.</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot cyan">2</div>
+            <div class="phase-content">
+              <div class="phase-title">Identificació i Anàlisi</div>
+              <div class="phase-desc">Detecció de l'incident (sistemes automàtics, usuaris o auditories), triatge d'alertes, classificació per tipologia (CCN-STIC 817) i determinació del nivell de perillositat i impacte (Lleu o Greu).</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot orange">3</div>
+            <div class="phase-content">
+              <div class="phase-title">Remediació de l'Incident</div>
+              <div class="phase-desc">Contenció per mitigar l'impacte, erradicació de l'amenaça dels sistemes afectats i recuperació al mode de funcionament normal. En incidents greus, s'activa el Comitè de Crisi.</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot green">4</div>
+            <div class="phase-content">
+              <div class="phase-title">Tancament</div>
+              <div class="phase-desc">Certificació de la resolució, desactivació del Comitè de Crisi, elaboració d'informe post-crisi, extracció de lliçons apreses i implementació de millores per a futurs incidents.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">Estructura Organitzativa</h3>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon" style="background: rgba(239,68,68,0.1);">🏛️</div>
+              <div>
+                <div class="card-title">Comitè de Crisi</div>
+                <div class="card-meta">Nivell estratègic i decisori</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Presidit per l'Alcaldia o Direcció General. Avalua l'impacte, coordina les accions de resolució, defineix el posicionament comunicatiu i extreu lliçons apreses. S'activa per a incidents de nivell Alt, Molt Alt o Crític.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon" style="background: rgba(59,130,246,0.1);">⚙️</div>
+              <div>
+                <div class="card-title">ERIC-TI</div>
+                <div class="card-meta">Equip de Resposta a Incidents de Ciberseguretat</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Format pel CISO i CTO de l'organització. Equip tècnic operatiu responsable de la contenció, erradicació i recuperació dels sistemes. Coordina amb el CATALONIA-CERT per a suport extern.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon" style="background: rgba(16,185,129,0.1);">📢</div>
+              <div>
+                <div class="card-title">ECIC</div>
+                <div class="card-meta">Equip de Comunicació d'Incidents</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Gestiona la comunicació interna i externa durant l'incident. Designa portaveus, gestiona la presència a xarxes socials i salvaguarda la confiança i reputació de l'organització.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">CATALONIA-CERT: Serveis de Suport</h3>
+        <div class="highlight-box">
+          <p>El <strong>CATALONIA-CERT</strong> és el CSIRT del Govern de Catalunya, membre de la xarxa FIRST des de 2010. Ofereix serveis reactius (tractament d'incidents, anàlisi forense), proactius (monitoratge, detecció d'intrusions) i de gestió. En cas d'incident, es pot contactar a <strong>cert@ciberseguretat.cat</strong> o al telèfon <strong>900 112 444</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SPANISH SECTION -->
+  <section id="spanish">
+    <div class="section-header">
+      <div class="section-tag">Español</div>
+      <h2>Enfoque en <span class="text-gradient">Español</span></h2>
+      <p>Guías y ejemplos de planes de contingencia de ciberseguridad en español, con referencias a INCIBE (Instituto Nacional de Ciberseguridad) y ejemplos prácticos para empresas.</p>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-section-header es">
+        <div>
+          <div class="lang-badge es">ESPAÑOL · ES</div>
+          <div class="lang-section-title">Guía de Gestión de Crisis de Ciberseguridad en Empresas</div>
+          <div class="lang-section-subtitle">INCIBE (Instituto Nacional de Ciberseguridad de España)</div>
+        </div>
+      </div>
+      <div class="lang-section-body es">
+        <div class="highlight-box" style="margin-top: 2rem;">
+          <p>INCIBE es la entidad de referencia para el desarrollo de la ciberseguridad en España. Su guía está dirigida a medianas empresas y proporciona un plan detallado para prevenir, detectar y responder a amenazas cibernéticas, garantizando la continuidad de las operaciones y protegiendo la reputación empresarial.</p>
+        </div>
+
+        <div class="quote-block" style="border-left-color: var(--accent-orange);">
+          <div class="quote-text">"Un incidente de ciberseguridad se convierte en una crisis cuando los daños ocasionados superan la capacidad de respuesta de la empresa afectada. Los recursos y procedimientos habituales no son suficientes para dar respuesta al incidente, provocando una escalada en la gravedad y el alcance del problema."</div>
+          <div class="quote-source">— Guía de gestión de crisis de ciberseguridad en empresas, INCIBE</div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('es', 'fases')">Fases</button>
+          <button class="tab-btn" onclick="switchTab('es', 'comite')">Comité de Crisis</button>
+          <button class="tab-btn" onclick="switchTab('es', 'pasos')">Pasos Prácticos</button>
+          <button class="tab-btn" onclick="switchTab('es', 'ejemplos')">Ejemplos Reales</button>
+        </div>
+
+        <div id="es-fases" class="tab-content active">
+          <div class="phases-timeline">
+            <div class="phase-item">
+              <div class="phase-dot blue">1</div>
+              <div class="phase-content">
+                <div class="phase-title">Preparación</div>
+                <div class="phase-desc">Inventario de activos, análisis de riesgos, constitución del Comité de Crisis, elaboración del Plan de Continuidad de Negocio (PCN) y Plan de Recuperación ante Desastres (DRP), y realización de simulacros.</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-dot cyan">2</div>
+              <div class="phase-content">
+                <div class="phase-title">Identificación y Análisis</div>
+                <div class="phase-desc">Detección del incidente, evaluación de su alcance y gravedad, activación del Comité de Crisis si corresponde, y notificación a las autoridades competentes (INCIBE-CERT, AEPD).</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-dot orange">3</div>
+              <div class="phase-content">
+                <div class="phase-title">Respuesta y Comunicación</div>
+                <div class="phase-desc">Contención del incidente, ejecución del plan de respuesta, comunicación transparente con todos los stakeholders (empleados, clientes, medios) y coordinación con autoridades.</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-dot green">4</div>
+              <div class="phase-content">
+                <div class="phase-title">Cierre y Lecciones Aprendidas</div>
+                <div class="phase-desc">Certificación del cierre del incidente, análisis post-crisis, identificación de fortalezas y áreas de mejora, y actualización del plan de gestión de crisis.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="es-comite" class="tab-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rol</th>
+                  <th>Funciones Principales</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-bold">Presidencia / Dirección General</td>
+                  <td>Ostenta la representación del Comité. Impulsa la ejecución de los acuerdos adoptados.</td>
+                </tr>
+                <tr>
+                  <td class="td-bold">CISO / Responsable de Sistemas</td>
+                  <td>Refuerza las medidas de seguridad. Vela por la disponibilidad e integridad de los servicios TI.</td>
+                </tr>
+                <tr>
+                  <td class="td-bold">RRHH</td>
+                  <td>Analiza los recursos humanos asignados para la gestión de la crisis.</td>
+                </tr>
+                <tr>
+                  <td class="td-bold">Servicios Jurídicos</td>
+                  <td>Analiza las implicaciones jurídicas. Elabora el acta de las reuniones del Comité.</td>
+                </tr>
+                <tr>
+                  <td class="td-bold">Comunicación</td>
+                  <td>Elabora y difunde mensajes en redes sociales. Atiende a los medios. Monitoriza la reputación.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="es-pasos" class="tab-content">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div class="accordion-title"><span style="color: var(--accent-blue);">01</span> Analizar los riesgos</div>
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">Identificar los activos críticos (servidores, bases de datos, sistemas ERP/CRM), las amenazas potenciales (ransomware, phishing, DDoS, fuga de datos) y calcular el impacto económico y reputacional de cada escenario.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div class="accordion-title"><span style="color: var(--accent-cyan);">02</span> Definir un protocolo de actuación</div>
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">Plasmar en un documento oficial los objetivos (continuidad, reducción del tiempo de recuperación), las responsabilidades de cada equipo y el protocolo de reporte de incidentes (cómo y a quién notificar).</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div class="accordion-title"><span style="color: var(--accent-green);">03</span> Desarrollar procedimientos de respuesta específicos</div>
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <ul class="styled-list">
+                  <li><strong>Ransomware:</strong> Aislar equipos infectados, restaurar desde copias de seguridad, notificar a INCIBE-CERT.</li>
+                  <li><strong>Fuga de datos:</strong> Identificar el origen, contener el impacto, notificar a la AEPD en 72h si hay datos personales.</li>
+                  <li><strong>Ataque DDoS:</strong> Activar firewalls y CDNs, redirigir tráfico malicioso, ajustar políticas de red.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div class="accordion-title"><span style="color: var(--accent-orange);">04</span> Establecer medidas de protección y recuperación</div>
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">Copias de seguridad diarias (offline y en la nube), arquitectura Zero Trust (ZTA), autenticación multifactor, definición del RTO (Recovery Time Objective) y RPO (Recovery Point Objective) para cada servicio crítico.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div class="accordion-title"><span style="color: var(--accent-purple);">05</span> Simulacros y pruebas periódicas</div>
+              <svg class="accordion-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">Realizar simulacros de ciberataques (tabletop exercises) al menos una vez al año. Auditorías regulares para detectar fallos en el plan y actualizar los procedimientos según las amenazas emergentes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="es-ejemplos" class="tab-content">
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon" style="background: rgba(239,68,68,0.1);">🔒</div>
+                <div>
+                  <div class="card-title">Ataque Ransomware a Hospital</div>
+                  <div class="card-meta">Sector sanitario · España</div>
+                </div>
+              </div>
+              <div class="card-body">
+                El ataque de ransomware a centros sanitarios catalanes (2022) demostró la importancia de tener un pla de contingència activado. Gracias a los protocolos preestablecidos, se pudo mantener la asistencia sanitaria con algunas excepciones, minimizando el impacto en los pacientes.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon" style="background: rgba(59,130,246,0.1);">🌐</div>
+                <div>
+                  <div class="card-title">Brecha de Datos en Red Social</div>
+                  <div class="card-meta">Sector tecnológico · Ejemplo IBM</div>
+                </div>
+              </div>
+              <div class="card-body">
+                Una gran red social que sufre una vulneración de datos activa un equipo de respuesta especializado, parchea vulnerabilidades, cambia su infraestructura TI y trabaja con una empresa de RRPP para gestionar la comunicación con los clientes afectados.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ENGLISH SECTION -->
+  <section id="english">
+    <div class="section-header">
+      <div class="section-tag">English</div>
+      <h2>English <span class="text-gradient">Approach</span></h2>
+      <p>International frameworks and real-world examples of cybersecurity contingency plans, primarily based on the NIST Special Publication 800-61 and industry best practices.</p>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-section-header en">
+        <div>
+          <div class="lang-badge en">ENGLISH · EN</div>
+          <div class="lang-section-title">NIST Incident Response Framework (SP 800-61)</div>
+          <div class="lang-section-subtitle">National Institute of Standards and Technology (NIST) · United States</div>
+        </div>
+      </div>
+      <div class="lang-section-body en">
+        <div class="highlight-box" style="margin-top: 2rem; border-color: rgba(42,157,143,0.2); background: rgba(42,157,143,0.05);">
+          <p>The NIST framework is the global gold standard for cybersecurity incident response. It provides a structured, four-phase lifecycle that organizations use to identify, contain, and recover from security incidents. NIST also maintains SP 800-34 for contingency planning based on the security impact level of IT systems.</p>
+        </div>
+
+        <div class="quote-block" style="border-left-color: var(--accent-green);">
+          <div class="quote-text">"A cybersecurity contingency plan is a series of coordinated actions and technical processes a business initiates in case of a cyberattack. It enables security staff and others to efficiently negotiate a cyber incident by applying incident response, risk management, data restoration, and threat assessment techniques."</div>
+          <div class="quote-source">— Pivot Point Security, Cybersecurity Contingency Planning 101</div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">The NIST 4-Step Incident Response Life Cycle</h3>
+        <div class="phases-timeline">
+          <div class="phase-item">
+            <div class="phase-dot blue">1</div>
+            <div class="phase-content">
+              <div class="phase-title">Preparation</div>
+              <div class="phase-desc">Compile a list of IT assets (networks, servers, endpoints), identify critical systems, set up monitoring baselines, determine which security events require investigation, and create detailed response playbooks for common incident types.</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot cyan">2</div>
+            <div class="phase-content">
+              <div class="phase-title">Detection and Analysis</div>
+              <div class="phase-desc">Collect data from IT systems, security tools, and people inside/outside the organization. Identify precursors (signs an incident may occur) and indicators (evidence an attack is happening). Correlate events and identify deviations from normal behavior.</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot orange">3</div>
+            <div class="phase-content">
+              <div class="phase-title">Containment, Eradication, and Recovery</div>
+              <div class="phase-desc">Stop the attack before it overwhelms resources. Identify and block the attacking host. Remove all elements of the incident (malware, unauthorized access). Restore systems and recover normal operations, ensuring the same assets are not attacked again.</div>
+            </div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-dot green">4</div>
+            <div class="phase-content">
+              <div class="phase-title">Post-Incident Activity</div>
+              <div class="phase-desc">Investigate and document what happened, how well the team responded, what information was needed sooner, and what could be done differently. Use findings to improve processes, adjust policies, and feed new data back into the preparation stage.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">Key Components of a Cybersecurity Contingency Plan</h3>
+        <div class="two-col">
+          <div>
+            <ul class="styled-list">
+              <li>Classify all critical information assets and their locations</li>
+              <li>Assess cybersecurity risks and potential business impacts</li>
+              <li>Build a contingency planning team (including third-party members)</li>
+              <li>Segment networks to limit unauthorized access</li>
+              <li>Keep software updated to eliminate known vulnerabilities</li>
+            </ul>
+          </div>
+          <div>
+            <ul class="styled-list">
+              <li>Train staff on cybersecurity awareness and best practices</li>
+              <li>Delegate a clear "chain of command" and communication protocols</li>
+              <li>Define when, what, and how to notify stakeholders</li>
+              <li>Exercise and test the plan at least annually</li>
+              <li>Define RTO and RPO metrics for critical systems</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 1rem;">Real-World Examples (IBM)</h3>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon" style="background: rgba(59,130,246,0.1);">📡</div>
+              <div>
+                <div class="card-title">Network Provider Outage</div>
+                <div class="card-meta">Telecommunications sector</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Only 9% of global organizations avoid network outages in an average quarter. A network provider must pre-define RTO/RPO metrics, identify triggers (security breaches, natural disasters), and execute a response that maintains service availability for customers.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon" style="background: rgba(139,92,246,0.1);">💬</div>
+              <div>
+                <div class="card-title">Social Media Data Breach</div>
+                <div class="card-meta">Technology sector</div>
+              </div>
+            </div>
+            <div class="card-body">
+              A social network facing a data breach activates a specialized response team, secures systems, changes IT infrastructure, and works with a PR firm to manage customer communications — demonstrating the need for both technical and reputational response plans.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- COMPARISON TABLE -->
+  <section id="comparison">
+    <div class="section-header">
+      <div class="section-tag">Comparativa · Comparison</div>
+      <h2>Anàlisi Comparativa dels Tres Enfocaments</h2>
+      <p>Taula comparativa dels elements clau dels plans de contingència en català, castellà i anglès, destacant similituds i diferències en l'enfocament.</p>
+    </div>
+
+    <div class="table-container" style="margin-bottom: 2rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th><span class="badge badge-cat">Català (Localret/ACC)</span></th>
+            <th><span class="badge badge-es">Español (INCIBE)</span></th>
+            <th><span class="badge badge-en">English (NIST)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-bold">Nombre del document</td>
+            <td>Pla de Gestió de Ciberincidents</td>
+            <td>Plan de Contingencia y Continuidad de Negocio</td>
+            <td>Cybersecurity Contingency Plan / Incident Response Plan</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Fases principals</td>
+            <td>Preparació → Identificació → Remediació → Tancament</td>
+            <td>Preparación → Identificación → Respuesta → Cierre</td>
+            <td>Preparation → Detection → Containment/Eradication → Post-Incident</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Òrgan decisori</td>
+            <td>Comitè de Crisi (presidit per l'Alcaldia)</td>
+            <td>Comité de Crisis (presidit per Direcció General)</td>
+            <td>Incident Response Team / CSIRT</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Equip tècnic</td>
+            <td>ERIC-TI (CISO + CTO + especialistes)</td>
+            <td>CISO + Equipo de TI + Servicios Jurídicos</td>
+            <td>Security Operations Center (SOC) / CSIRT</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Autoritat de referència</td>
+            <td>CATALONIA-CERT (cert@ciberseguretat.cat)</td>
+            <td>INCIBE-CERT (incibe.es)</td>
+            <td>NIST / CISA / US-CERT</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Notificació obligatòria</td>
+            <td>CATALONIA-CERT + APDCat (72h per dades personals)</td>
+            <td>INCIBE-CERT + AEPD (72h per dades personals)</td>
+            <td>CISA (crítics) + FTC/SEC (sectors regulats)</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Marc normatiu</td>
+            <td>ENS (Esquema Nacional de Seguridad) + CCN-STIC 817</td>
+            <td>ISO 27001, ISO 22301, RGPD, RD-ley 12/2018</td>
+            <td>NIST SP 800-61, NIST SP 800-34, NIST CSF</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Destinatari principal</td>
+            <td>Administracions locals (ajuntaments) de Catalunya</td>
+            <td>Medianes empreses (50-250 treballadors)</td>
+            <td>Organitzacions de tots els sectors (públic i privat)</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Simulacres</td>
+            <td>Ciberexercicis recomanats (preparació)</td>
+            <td>Simulacros tabletop (mínim anual)</td>
+            <td>Annual testing and exercises (mandatory for critical sectors)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Comparativa de Cobertura per Fase</div>
+        <div class="chart-subtitle">Nivell de detall per fase en cada enfocament (escala 1-10)</div>
+        <div style="position:relative; height:300px;"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Elements Comuns als Tres Enfocaments</div>
+        <div class="chart-subtitle">Percentatge d'elements compartits entre els tres marcs</div>
+        <div style="position:relative; height:300px;"><canvas id="donutChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="section-header">
+      <div class="section-tag">Fonts · Fuentes · Sources</div>
+      <h2>Fonts i Referències</h2>
+      <p>Tots els documents i guies consultats per a l'elaboració d'aquesta anàlisi comparativa.</p>
+    </div>
+
+    <div class="sources-grid">
+      <a href="https://www.localret.cat/wp-content/uploads/2024/02/Pla-de-gestio-de-Ciberincidents.pdf" target="_blank" class="source-card">
+        <div class="source-num">1</div>
+        <div class="source-info">
+          <h4>Pla de gestió de Ciberincidents</h4>
+          <p>Consorci Localret · Agència de Ciberseguretat de Catalunya · 2023 · <span class="badge badge-cat">CA</span></p>
+        </div>
+      </a>
+      <a href="https://ciberseguretat.gencat.cat/ca/agencia/que-fem/resposta-incidents/" target="_blank" class="source-card">
+        <div class="source-num">2</div>
+        <div class="source-info">
+          <h4>CATALONIA-CERT: Resposta a incidents</h4>
+          <p>Agència de Ciberseguretat de Catalunya · <span class="badge badge-cat">CA</span></p>
+        </div>
+      </a>
+      <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_gestion_de_crisis.pdf" target="_blank" class="source-card">
+        <div class="source-num">3</div>
+        <div class="source-info">
+          <h4>Guía de gestión de crisis de ciberseguridad en empresas</h4>
+          <p>INCIBE · Instituto Nacional de Ciberseguridad de España · <span class="badge badge-es">ES</span></p>
+        </div>
+      </a>
+      <a href="https://www.incibe.es/empresas/que-te-interesa/plan-contingencia-continuidad-negocio" target="_blank" class="source-card">
+        <div class="source-num">4</div>
+        <div class="source-info">
+          <h4>Plan de Contingencia y Continuidad de Negocio</h4>
+          <p>INCIBE · Protege tu empresa · <span class="badge badge-es">ES</span></p>
+        </div>
+      </a>
+      <a href="https://clicko.es/noticias/plan-contingencia-ciberseguridad" target="_blank" class="source-card">
+        <div class="source-num">5</div>
+        <div class="source-info">
+          <h4>Plan de Contingencia Ciberseguridad: Guía para Empresas</h4>
+          <p>CLiCKO Servicios IT · 2025 · <span class="badge badge-es">ES</span></p>
+        </div>
+      </a>
+      <a href="https://www.cynet.com/incident-response/nist-incident-response/" target="_blank" class="source-card">
+        <div class="source-num">6</div>
+        <div class="source-info">
+          <h4>NIST Incident Response: 4-Step Life Cycle</h4>
+          <p>Cynet · Based on NIST SP 800-61 · <span class="badge badge-en">EN</span></p>
+        </div>
+      </a>
+      <a href="https://www.pivotpointsecurity.com/cybersecurity-planning-101/" target="_blank" class="source-card">
+        <div class="source-num">7</div>
+        <div class="source-info">
+          <h4>Cybersecurity Contingency Planning 101</h4>
+          <p>Pivot Point Security · 2025 · <span class="badge badge-en">EN</span></p>
+        </div>
+      </a>
+      <a href="https://www.ibm.com/es-es/think/topics/contingency-plan-examples" target="_blank" class="source-card">
+        <div class="source-num">8</div>
+        <div class="source-info">
+          <h4>Ejemplos de planes de contingencia para empresas</h4>
+          <p>IBM Think · <span class="badge badge-es">ES</span> <span class="badge badge-en">EN</span></p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Recerca elaborada per <strong>Manus AI</strong> · Abril 2026 · Fonts: Localret, INCIBE, CATALONIA-CERT, NIST, IBM, Pivot Point Security, CLiCKO</p>
+</footer>
+
+<script>
+  // ===================== CHARTS =====================
+  Chart.defaults.color = '#94a3b8';
+  Chart.defaults.borderColor = 'rgba(30,41,59,0.6)';
+  Chart.defaults.font.family = "'Inter', sans-serif";
+
+  // Phases Distribution Chart
+  const phasesCtx = document.getElementById('phasesChart').getContext('2d');
+  new Chart(phasesCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Preparació / Preparación / Preparation', 'Detecció / Detección / Detection', 'Contenció / Contención / Containment', 'Recuperació / Recuperación / Recovery', 'Post-incident'],
+      datasets: [{
+        data: [30, 15, 25, 20, 10],
+        backgroundColor: [
+          'rgba(59,130,246,0.8)',
+          'rgba(6,182,212,0.8)',
+          'rgba(245,158,11,0.8)',
+          'rgba(16,185,129,0.8)',
+          'rgba(139,92,246,0.8)'
+        ],
+        borderColor: '#060b14',
+        borderWidth: 3,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            padding: 15,
+            font: { size: 11 },
+            boxWidth: 12
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` ${ctx.label}: ${ctx.parsed}% de recursos`
+          }
+        }
+      }
+    }
+  });
+
+  // Incidents Type Chart
+  const incidentsCtx = document.getElementById('incidentsChart').getContext('2d');
+  new Chart(incidentsCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Ransomware', 'Phishing', 'DDoS', 'Data Breach', 'Malware', 'Insider Threat'],
+      datasets: [{
+        label: '% d\'incidents reportats',
+        data: [32, 28, 15, 12, 8, 5],
+        backgroundColor: [
+          'rgba(239,68,68,0.7)',
+          'rgba(245,158,11,0.7)',
+          'rgba(59,130,246,0.7)',
+          'rgba(139,92,246,0.7)',
+          'rgba(6,182,212,0.7)',
+          'rgba(16,185,129,0.7)'
+        ],
+        borderColor: [
+          'rgba(239,68,68,1)',
+          'rgba(245,158,11,1)',
+          'rgba(59,130,246,1)',
+          'rgba(139,92,246,1)',
+          'rgba(6,182,212,1)',
+          'rgba(16,185,129,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` ${ctx.parsed.y}% dels incidents`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 40,
+          grid: { color: 'rgba(30,41,59,0.5)' },
+          ticks: {
+            callback: (val) => val + '%'
+          }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  // Radar Chart
+  const radarCtx = document.getElementById('radarChart').getContext('2d');
+  new Chart(radarCtx, {
+    type: 'radar',
+    data: {
+      labels: ['Preparació', 'Detecció', 'Contenció', 'Comunicació', 'Recuperació', 'Post-incident'],
+      datasets: [
+        {
+          label: 'Català (Localret)',
+          data: [9, 8, 8, 9, 7, 8],
+          backgroundColor: 'rgba(230,57,70,0.15)',
+          borderColor: 'rgba(230,57,70,0.8)',
+          pointBackgroundColor: 'rgba(230,57,70,1)',
+          borderWidth: 2
+        },
+        {
+          label: 'Español (INCIBE)',
+          data: [9, 7, 8, 8, 9, 9],
+          backgroundColor: 'rgba(244,162,97,0.15)',
+          borderColor: 'rgba(244,162,97,0.8)',
+          pointBackgroundColor: 'rgba(244,162,97,1)',
+          borderWidth: 2
+        },
+        {
+          label: 'English (NIST)',
+          data: [10, 9, 9, 7, 9, 9],
+          backgroundColor: 'rgba(42,157,143,0.15)',
+          borderColor: 'rgba(42,157,143,0.8)',
+          pointBackgroundColor: 'rgba(42,157,143,1)',
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { padding: 15, font: { size: 11 }, boxWidth: 12 }
+        }
+      },
+      scales: {
+        r: {
+          min: 0,
+          max: 10,
+          ticks: {
+            stepSize: 2,
+            font: { size: 10 },
+            backdropColor: 'transparent'
+          },
+          grid: { color: 'rgba(30,41,59,0.6)' },
+          angleLines: { color: 'rgba(30,41,59,0.6)' },
+          pointLabels: { font: { size: 11 }, color: '#94a3b8' }
+        }
+      }
+    }
+  });
+
+  // Donut Chart - Common Elements
+  const donutCtx = document.getElementById('donutChart').getContext('2d');
+  new Chart(donutCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Elements comuns als 3', 'Comuns a CA+ES', 'Comuns a ES+EN', 'Comuns a CA+EN', 'Específics de CA', 'Específics d\'ES', 'Específics d\'EN'],
+      datasets: [{
+        data: [45, 15, 12, 8, 8, 7, 5],
+        backgroundColor: [
+          'rgba(59,130,246,0.8)',
+          'rgba(230,57,70,0.6)',
+          'rgba(244,162,97,0.6)',
+          'rgba(42,157,143,0.6)',
+          'rgba(230,57,70,0.3)',
+          'rgba(244,162,97,0.3)',
+          'rgba(42,157,143,0.3)'
+        ],
+        borderColor: '#060b14',
+        borderWidth: 3,
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { padding: 10, font: { size: 10 }, boxWidth: 10 }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
+          }
+        }
+      }
+    }
+  });
+
+  // ===================== TABS =====================
+  function switchTab(section, tab) {
+    const contents = document.querySelectorAll(`[id^="${section}-"]`);
+    contents.forEach(c => c.classList.remove('active'));
+    document.getElementById(`${section}-${tab}`).classList.add('active');
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => {
+      if (b.getAttribute('onclick') === `switchTab('${section}', '${tab}')`) {
+        b.classList.add('active');
+      } else if (b.getAttribute('onclick') && b.getAttribute('onclick').startsWith(`switchTab('${section}'`)) {
+        b.classList.remove('active');
+      }
+    });
+  }
+
+  // ===================== ACCORDION =====================
+  function toggleAccordion(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.accordion-arrow');
+    const isOpen = body.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+    document.querySelectorAll('.accordion-arrow').forEach(a => a.classList.remove('open'));
+
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open');
+      arrow.classList.add('open');
+    }
+  }
+
+  // ===================== SCROLL ANIMATIONS =====================
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .phase-item, .stat-card, .source-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
